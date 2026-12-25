@@ -388,3 +388,8 @@ a.story__part:hover { background: var(--hormigon); }
 .podcast__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
 .podcast__note { color: var(--polvo); margin-top: 16px; max-width: 38em; }
 @media (min-width: 720px) { .eps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- YouTube ---------- */
+.rail--wide { grid-auto-columns: min(86vw, 420px); }
+.rail--wide .ep { scroll-snap-align: start; }
+.youtube__cta { margin-top: 28px; }
