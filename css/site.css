@@ -484,3 +484,41 @@ body { background: #000; }
 .clients .pausa { width: auto; justify-self: center; }
 .block > p:has(> .textlink) { display: flex; justify-content: center; }
 .bio { margin-left: auto; margin-right: auto; }
+
+/* Fotos de Jairo: recorte en el inicio, retrato en el perfil, galería en obra */
+.hero__foto { position: relative; justify-self: center; align-self: end; width: min(100%, 340px); margin-bottom: calc(-1 * clamp(40px, 6vw, 72px)); }
+.hero__foto::before { content: ""; position: absolute; left: 6%; right: 6%; bottom: 0; height: 64%; background: var(--senal); }
+.hero__foto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: 30%; border: 2px solid rgba(255, 255, 255, 0.22); border-bottom: 0; transform: translate(14px, -14px); pointer-events: none; }
+.hero__foto img { position: relative; z-index: 1; display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)); }
+.perfil { display: grid; gap: 40px; justify-items: center; align-items: center; }
+.perfil > * { min-width: 0; }
+.perfil__foto { width: min(100% - 14px, 340px); box-shadow: 14px 14px 0 var(--senal); margin-right: 14px; }
+.perfil__foto img { display: block; width: 100%; height: auto; }
+.running__grid { display: grid; gap: 36px; align-items: center; }
+.running__grid > * { min-width: 0; }
+.closing__foto { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--senal); }
+.galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 180px; grid-auto-flow: dense; gap: 10px; }
+.galeria__item { position: relative; overflow: hidden; background: var(--hormigon); min-width: 0; }
+.galeria__item figure { height: 100%; margin: 0; }
+.galeria__item img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.galeria__item:hover img { transform: scale(1.04); }
+.galeria__item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 10px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.82)); color: #fff; font-family: var(--display); font-weight: 600; font-size: 0.86rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.galeria__item--ancha { grid-column: span 2; }
+.galeria__item--alta, .galeria__item--recorte { grid-row: span 2; }
+.galeria__item--recorte { background: var(--senal); }
+.galeria__item--recorte img { object-fit: contain; object-position: center bottom; padding-top: 14px; }
+.galeria__item--recorte:hover img { transform: none; }
+.galeria__item--recorte figcaption { background: linear-gradient(transparent, rgba(0, 0, 0, 0.6)); }
+@media (min-width: 760px) {
+  .galeria { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 230px; gap: 12px; }
+  .perfil { grid-template-columns: 340px minmax(0, 1fr); gap: 64px; justify-items: start; max-width: 1040px; margin: 0 auto; }
+  .perfil .bio { margin: 0; }
+  .running__grid { grid-template-columns: 300px minmax(0, 1fr); gap: 56px; }
+}
+@media (min-width: 980px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 420px; }
+  .hero__foto { width: 100%; justify-self: end; }
+}
+@media (prefers-reduced-motion: reduce) { .galeria__item img { transition: none; } .galeria__item:hover img { transform: none; } }
+.racecard { overflow: hidden; }
+.racecard figcaption { position: relative; z-index: 1; background: #fff; }
