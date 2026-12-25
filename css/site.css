@@ -190,8 +190,8 @@ h3 { font-size: 1.12rem; font-weight: 600; line-height: 1.3; }
 
 .clients { margin-top: 44px; display: grid; gap: 16px; }
 .clients__title { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--polvo); }
-.clients ul { display: flex; flex-wrap: wrap; gap: 6px 26px; }
-.clients li { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.5rem, 4.6vw, 2.3rem); line-height: 1.15; color: var(--cal); }
+.clients ul:not(.logos__track) { display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.clients ul:not(.logos__track) li { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(1.5rem, 4.6vw, 2.3rem); line-height: 1.15; color: var(--cal); }
 .textlink { display: block; width: fit-content; margin-top: 26px; padding: 10px 0; color: var(--senal); font-weight: 600; text-underline-offset: 4px; }
 
 /* Carreras: barras a una sola escala, 0 a 161 km */
@@ -303,7 +303,7 @@ a.story__part:hover { background: var(--hormigon); }
 .rail:focus-visible { outline: 2px solid var(--senal); outline-offset: 6px; }
 .reel { scroll-snap-align: start; display: grid; gap: 8px; align-content: start; min-width: 0; }
 .reel__frame {
-  position: relative; aspect-ratio: 9 / 16; background: #000;
+  position: relative; aspect-ratio: 9 / 20; background: #000;
   border: 1px solid var(--linea); border-radius: 14px; overflow: hidden;
   transition: border-color .25s, transform .25s;
 }
@@ -321,7 +321,7 @@ a.story__part:hover { background: var(--hormigon); }
   mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
 .logos__track { display: flex; flex-wrap: nowrap; gap: 0; width: max-content; animation: marquee 38s linear infinite; }
-.logos:hover .logos__track { animation-play-state: paused; }
+.logos:hover .logos__track, .logos:focus-within .logos__track, .sin-movimiento .logos__track, .sin-movimiento .ticker__track, .sin-movimiento .racecard img { animation-play-state: paused; }
 .clients .logos__track li { flex: none; padding: 0 22px; font-size: 0; line-height: 0; }
 .logos__track img { height: 62px; width: auto; mix-blend-mode: multiply; }
 .clients__more { color: var(--polvo); max-width: 38em; }
@@ -358,14 +358,20 @@ a.story__part:hover { background: var(--hormigon); }
 .card, .story__part { transition: transform .25s, border-color .25s, background-color .25s; }
 .card:hover { transform: translateY(-4px); }
 .races__track span { transform-origin: left; }
-.js .races li:not(.is-in) .races__track span { transform: scaleX(0); }
+.js .races li.reveal:not(.is-in) .races__track span { transform: scaleX(0); }
 .js .races__track span { transition: transform 1.1s cubic-bezier(.2,.7,.2,1) .15s; }
 .racecard img { animation: lento 18s ease-in-out infinite alternate; }
 @keyframes lento { from { transform: scale(1); } to { transform: scale(1.07); } }
 
+.pausa { justify-self: start; min-height: 44px; padding: 0 14px; background: none; color: var(--polvo); border: 1px solid var(--linea); border-radius: 999px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.pausa:hover, .pausa[aria-pressed="true"] { color: var(--cal); border-color: var(--polvo); }
+@media print { .js .reveal { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .logos__track, .ticker__track, .racecard img { animation: none; }
-  .logos { overflow-x: auto; }
+  .logos { -webkit-mask-image: none; mask-image: none; }
+  .logos__track { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 12px; }
+  .logos__track [aria-hidden="true"], .ticker__track [aria-hidden="true"] { display: none; }
+  .ticker__track { width: auto; flex-wrap: wrap; justify-content: center; padding: 0 var(--gutter); }
   .js .reveal { opacity: 1; transform: none; transition: none; }
   .js .races li:not(.is-in) .races__track span { transform: none; }
 }
