@@ -252,7 +252,7 @@ h3 { font-size: 1.12rem; font-weight: 600; line-height: 1.3; }
 }
 @media (min-width: 980px) {
   .nav { padding: 8px var(--gutter); }
-  .nav__links { order: 0; flex: 0 1 auto; margin-top: 0; border-top: 0; gap: 28px; overflow: visible; }
+  .nav__links { order: 0; flex: 0 1 auto; margin-top: 0; border-top: 0; gap: clamp(14px, 1.9vw, 28px); font-size: clamp(0.84rem, 1.25vw, 1rem); overflow: visible; }
   [id] { scroll-margin-top: 76px; }
   .hero { grid-template-columns: minmax(0, 1fr) 330px; gap: 56px; }
   h1 { font-size: clamp(4rem, 6.1vw, 5.2rem); }
@@ -292,3 +292,93 @@ a.story__part:hover { background: var(--hormigon); }
 .post__body p { color: var(--cal); }
 .post__body a { color: var(--senal); text-underline-offset: 4px; }
 .post__body blockquote { border-left: 6px solid var(--senal); padding-left: 18px; font-size: 1.25rem; }
+
+/* ---------- Reels incrustados ---------- */
+.rail {
+  display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 328px);
+  gap: 18px; overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; padding-bottom: 14px;
+  scrollbar-color: var(--senal) var(--linea); scrollbar-width: thin;
+}
+.rail:focus-visible { outline: 2px solid var(--senal); outline-offset: 6px; }
+.reel { scroll-snap-align: start; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.reel__frame {
+  position: relative; aspect-ratio: 9 / 16; background: #000;
+  border: 1px solid var(--linea); border-radius: 14px; overflow: hidden;
+  transition: border-color .25s, transform .25s;
+}
+.reel:hover .reel__frame { border-color: var(--senal); transform: translateY(-4px); }
+.reel__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #000; }
+.reel__n { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--senal); margin-top: 6px; }
+.reel h3 { color: var(--cal); margin-top: 4px; }
+.reel p { color: var(--polvo); font-size: 0.95rem; }
+.reel__link { font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--senal); min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ---------- Logos de clientes en movimiento ---------- */
+.logos {
+  background: var(--cal); border-radius: 14px; overflow: hidden; padding: 18px 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.logos__track { display: flex; flex-wrap: nowrap; gap: 0; width: max-content; animation: marquee 38s linear infinite; }
+.logos:hover .logos__track { animation-play-state: paused; }
+.clients .logos__track li { flex: none; padding: 0 22px; font-size: 0; line-height: 0; }
+.logos__track img { height: 62px; width: auto; mix-blend-mode: multiply; }
+.clients__more { color: var(--polvo); max-width: 38em; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Marcas ---------- */
+.brandmark { width: 96px; height: auto; }
+.brandmark--x { width: 64px; border-radius: 16px; }
+
+/* ---------- Instituciones ---------- */
+.edu div { grid-template-columns: 92px minmax(0, 1fr); column-gap: 18px; align-items: center; }
+.edu__logo {
+  grid-row: 1 / span 2; width: 92px; height: 64px; border-radius: 10px;
+  display: grid; place-items: center; padding: 8px; overflow: hidden;
+  background: var(--asfalto); border: 1px solid var(--linea);
+}
+.edu__logo img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.edu__logo--light { background: #fff; }
+.edu__logo--sq { padding: 0; background: none; border: 0; width: 64px; justify-self: center; }
+.edu__logo--sq img { border-radius: 10px; }
+.edu__logo--txt { font-family: var(--display); font-weight: 900; font-size: 1.5rem; letter-spacing: 0.04em; color: var(--cal); }
+.edu dt { align-self: end; }
+.edu dd { align-self: start; }
+
+/* ---------- Cinta ---------- */
+.ticker { background: var(--senal); color: var(--senal-tinta); overflow: hidden; padding: 12px 0; }
+.ticker__track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+.ticker__track li { flex: none; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(1.15rem, 3.4vw, 1.6rem); letter-spacing: 0.03em; white-space: nowrap; padding-right: 2.2em; position: relative; }
+.ticker__track li::after { content: "/"; position: absolute; right: 0.95em; opacity: .55; }
+
+/* ---------- Aparición al hacer scroll (solo con JS) ---------- */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+.card, .story__part { transition: transform .25s, border-color .25s, background-color .25s; }
+.card:hover { transform: translateY(-4px); }
+.races__track span { transform-origin: left; }
+.js .races li:not(.is-in) .races__track span { transform: scaleX(0); }
+.js .races__track span { transition: transform 1.1s cubic-bezier(.2,.7,.2,1) .15s; }
+.racecard img { animation: lento 18s ease-in-out infinite alternate; }
+@keyframes lento { from { transform: scale(1); } to { transform: scale(1.07); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .logos__track, .ticker__track, .racecard img { animation: none; }
+  .logos { overflow-x: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  .js .races li:not(.is-in) .races__track span { transform: none; }
+}
+
+/* ---------- Podcast ---------- */
+.block--podcast { background: linear-gradient(180deg, #1d1410, var(--asfalto)); border-top: 3px solid var(--senal); }
+.eps { display: grid; gap: 26px; }
+.ep { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.ep__frame { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--linea); border-radius: 14px; overflow: hidden; transition: border-color .25s, transform .25s; }
+.ep:hover .ep__frame { border-color: var(--senal); transform: translateY(-4px); }
+.ep__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ep h3 { color: var(--cal); margin-top: 6px; }
+.ep p { color: var(--polvo); font-size: 0.95rem; }
+.podcast__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+.podcast__note { color: var(--polvo); margin-top: 16px; max-width: 38em; }
+@media (min-width: 720px) { .eps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
