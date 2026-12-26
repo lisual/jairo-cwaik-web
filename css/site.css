@@ -522,3 +522,20 @@ body { background: #000; }
 @media (prefers-reduced-motion: reduce) { .galeria__item img { transition: none; } .galeria__item:hover img { transform: none; } }
 .racecard { overflow: hidden; }
 .racecard figcaption { position: relative; z-index: 1; background: #fff; }
+
+/* Inicio: la foto ocupa todo el alto de la columna, sin hueco arriba */
+.hero__foto::before { height: auto; aspect-ratio: 1 / 0.66; }
+.hero__foto::after { top: auto; aspect-ratio: 1 / 0.78; }
+@media (min-width: 980px) {
+  .hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: stretch; }
+  .hero__text { align-self: center; }
+  .hero__foto { align-self: stretch; justify-self: stretch; width: auto; min-height: 420px; margin-top: calc(-0.5 * clamp(36px, 7vw, 84px)); }
+  .hero__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+  .hero__foto::before, .hero__foto::after { left: 50%; right: auto; width: min(88%, 520px); }
+  .hero__foto::before { transform: translateX(-50%); }
+  .hero__foto::after { width: min(100%, 590px); transform: translate(calc(-50% + 14px), -14px); }
+}
+@media (min-width: 980px) {
+  .hero__foto img { inset: auto; bottom: 0; left: 50%; transform: translateX(-50%); width: auto; height: 100%; max-height: min(640px, 46vw); max-width: none; object-fit: fill; }
+  .hero__foto::before { width: min(100%, 540px); }
+}
