@@ -486,10 +486,6 @@ body { background: #000; }
 .bio { margin-left: auto; margin-right: auto; }
 
 /* Fotos de Jairo: recorte en el inicio, retrato en el perfil, galería en obra */
-.hero__foto { position: relative; justify-self: center; align-self: end; width: min(100%, 340px); margin-bottom: calc(-1 * clamp(40px, 6vw, 72px)); }
-.hero__foto::before { content: ""; position: absolute; left: 6%; right: 6%; bottom: 0; height: 64%; background: var(--senal); }
-.hero__foto::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; top: 30%; border: 2px solid rgba(255, 255, 255, 0.22); border-bottom: 0; transform: translate(14px, -14px); pointer-events: none; }
-.hero__foto img { position: relative; z-index: 1; display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.55)); }
 .perfil { display: grid; gap: 40px; justify-items: center; align-items: center; }
 .perfil > * { min-width: 0; }
 .perfil__foto { width: min(100% - 14px, 340px); box-shadow: 14px 14px 0 var(--senal); margin-right: 14px; }
@@ -517,25 +513,25 @@ body { background: #000; }
 }
 @media (min-width: 980px) {
   .hero { grid-template-columns: minmax(0, 1fr) 420px; }
-  .hero__foto { width: 100%; justify-self: end; }
-}
+  }
 @media (prefers-reduced-motion: reduce) { .galeria__item img { transition: none; } .galeria__item:hover img { transform: none; } }
 .racecard { overflow: hidden; }
 .racecard figcaption { position: relative; z-index: 1; background: #fff; }
 
-/* Inicio: la foto ocupa todo el alto de la columna, sin hueco arriba */
-.hero__foto::before { height: auto; aspect-ratio: 1 / 0.66; }
-.hero__foto::after { top: auto; aspect-ratio: 1 / 0.78; }
+/* Inicio: foto real a media pantalla, fundida con el fondo negro */
+.hero > .hero__foto { position: relative; justify-self: stretch; margin: 0 calc(-1 * var(--gutter)) calc(-1 * clamp(40px, 6vw, 72px)); }
+.hero__foto img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center 12%; }
+.hero__foto::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0) 26%), linear-gradient(0deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 30%); }
 @media (min-width: 980px) {
-  .hero { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); align-items: stretch; }
-  .hero__text { align-self: center; }
-  .hero__foto { align-self: stretch; justify-self: stretch; width: auto; min-height: 420px; margin-top: calc(-0.5 * clamp(36px, 7vw, 84px)); }
-  .hero__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
-  .hero__foto::before, .hero__foto::after { left: 50%; right: auto; width: min(88%, 520px); }
-  .hero__foto::before { transform: translateX(-50%); }
-  .hero__foto::after { width: min(100%, 590px); transform: translate(calc(-50% + 14px), -14px); }
+  .hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); min-height: min(78vh, 720px); }
+  .hero > .hero__foto { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; margin: 0; }
+  .hero__foto img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-position: center 10%; }
+  .hero__foto::after { background: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.72) 22%, rgba(0, 0, 0, 0) 62%), linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 28%); }
+  .hero__text { position: relative; z-index: 1; }
 }
+.hero__foto img { -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 28%); mask-image: linear-gradient(180deg, transparent 0%, #000 28%); }
+.hero__foto::after { background: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 30%); }
 @media (min-width: 980px) {
-  .hero__foto img { inset: auto; bottom: 0; left: 50%; transform: translateX(-50%); width: auto; height: 100%; max-height: min(640px, 46vw); max-width: none; object-fit: fill; }
-  .hero__foto::before { width: min(100%, 540px); }
+  .hero__foto img { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 48%); mask-image: linear-gradient(90deg, transparent 0%, #000 48%); }
+  .hero__foto::after { background: linear-gradient(0deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 28%); }
 }
