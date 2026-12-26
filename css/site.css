@@ -535,3 +535,22 @@ body { background: #000; }
   .hero__foto img { -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 48%); mask-image: linear-gradient(90deg, transparent 0%, #000 48%); }
   .hero__foto::after { background: linear-gradient(0deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 28%); }
 }
+
+/* Blog */
+.post__tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.post__tags li { border: 1px solid var(--linea); padding: 4px 10px; font-family: var(--display); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--polvo); }
+.post__body h3 { font-size: 1.3rem; margin-top: 8px; }
+.post__body ul { display: grid; gap: 12px; padding-left: 1.2em; list-style: square; }
+.post__body li::marker { color: var(--senal); }
+.post__body a { color: var(--rojo-texto); }
+.post__body h2 { color: var(--cal); }
+.post__fuentes, .post__mas { display: grid; gap: 12px; padding-top: 28px; border-top: 1px solid var(--linea); }
+.post__fuentes h2, .post__mas h2 { font-size: 1.3rem; }
+.post__fuentes ul, .post__mas ul { display: grid; gap: 8px; padding-left: 1.2em; list-style: square; }
+.post__fuentes a, .post__mas a { color: var(--polvo); text-underline-offset: 4px; overflow-wrap: anywhere; }
+.post__fuentes a:hover, .post__mas a:hover { color: var(--cal); }
+.post__autor { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; align-items: center; padding: 22px; background: var(--hormigon); border-left: 4px solid var(--senal); }
+.post__autor img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.post__autor .textlink { margin-top: 6px; padding: 4px 0; }
+.block__head h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); position: relative; padding-bottom: 20px; }
+.block__head h1::after { content: ""; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); width: min(280px, 70%); height: 3px; background: var(--senal); }
