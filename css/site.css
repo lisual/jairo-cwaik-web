@@ -569,3 +569,7 @@ body { background: #000; }
   .hero__foto::after { background: none; }
 }
 @media (max-width: 979.98px) { .hero__text > * { position: relative; } }
+
+.blog__yt { margin-top: 18px; text-align: center; color: var(--polvo); }
+.blog__yt a { color: var(--rojo-texto); font-weight: 600; text-underline-offset: 4px; }
+.post__links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
