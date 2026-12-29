@@ -2,11 +2,18 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <atom:link href="https://jairocwaik.com/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Mon, 28 Dec 2026 03:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Tue, 29 Dec 2026 03:00:00 GMT</lastBuildDate>
   <title>Blog de Jairo Cwaik</title>
   <link>https://jairocwaik.com/blog/</link>
   <description>Visión computacional, inteligencia artificial e innovación en obras y fábricas.</description>
   <language>es-AR</language>
+  <item>
+    <title>Visión computacional en rutas: drones con IA que no multan solos</title>
+    <link>https://jairocwaik.com/blog/vision-computacional-en-rutas-drones-con-ia-que-no-multan-solos.html</link>
+    <guid isPermaLink="true">https://jairocwaik.com/blog/vision-computacional-en-rutas-drones-con-ia-que-no-multan-solos.html</guid>
+    <pubDate>Tue, 29 Dec 2026 03:00:00 GMT</pubDate>
+    <description>Buenos Aires controla las rutas a la Costa con drones con IA, pero el acta la labra una persona. Un paper sobre visión computacional en obras viales explica por qué.</description>
+  </item>
   <item>
     <title>IA en fábricas: Europa apuesta al oficio para competir en robots</title>
     <link>https://jairocwaik.com/blog/ia-en-fabricas-europa-apuesta-al-oficio-para-competir-en-robots.html</link>

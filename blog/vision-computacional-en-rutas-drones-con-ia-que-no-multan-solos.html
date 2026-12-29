@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'none'">
+<title>Visión computacional en rutas: drones con IA que no multan solos · Jairo Cwaik</title>
+<meta name="description" content="Buenos Aires controla las rutas a la Costa con drones con IA, pero el acta la labra una persona. Un paper sobre visión computacional en obras viales explica por qué.">
+<meta name="author" content="Jairo Cwaik">
+<link rel="canonical" href="https://jairocwaik.com/blog/vision-computacional-en-rutas-drones-con-ia-que-no-multan-solos.html">
+<link rel="alternate" type="application/rss+xml" title="Blog de Jairo Cwaik" href="https://jairocwaik.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Visión computacional en rutas: drones con IA que no multan solos · Jairo Cwaik">
+<meta property="og:description" content="Buenos Aires controla las rutas a la Costa con drones con IA, pero el acta la labra una persona. Un paper sobre visión computacional en obras viales explica por qué.">
+<meta property="og:url" content="https://jairocwaik.com/blog/vision-computacional-en-rutas-drones-con-ia-que-no-multan-solos.html">
+<meta property="og:image" content="https://jairocwaik.com/assets/fotos/jairo-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Visión computacional en rutas: drones con IA que no multan solos","description":"Buenos Aires controla las rutas a la Costa con drones con IA, pero el acta la labra una persona. Un paper sobre visión computacional en obras viales explica por qué.","datePublished":"2026-12-29","dateModified":"2026-12-29","inLanguage":"es-AR","mainEntityOfPage":"https://jairocwaik.com/blog/vision-computacional-en-rutas-drones-con-ia-que-no-multan-solos.html","wordCount":813,"keywords":"Visión computacional, Inteligencia artificial, Latinoamérica","image":"https://jairocwaik.com/assets/fotos/jairo-og.jpg","author":{"@type":"Person","@id":"https://jairocwaik.com/#jairo","name":"Jairo Cwaik","url":"https://jairocwaik.com/"},"publisher":{"@type":"Person","@id":"https://jairocwaik.com/#jairo","name":"Jairo Cwaik"},"citation":["https://eldia.com/informacion-general/arrancan-los-controles-con-drones-en-las-rutas-a-la-costa-que-faltas-pueden-detectar-informacion-general_1798371995","https://baenegocios.com/sociedad/empiezan-los-controles-con-drones-en-las-rutas-a-la-costa-cuanto-cuestan-las-multas","https://arxiv.org/abs/2612.32739"]}</script>
+</head>
+<body>
+<header class="nav">
+  <a class="nav__brand" href="../index.html" aria-label="Jairo Cwaik, inicio">
+    <img src="../assets/avatar.jpg" alt="" width="36" height="36">
+    <span>Jairo Cwaik</span>
+  </a>
+  <a class="btn btn--small" href="../blog/index.html">Blog</a>
+</header>
+<main>
+  <article class="post">
+    <header class="post__head">
+      <p class="eyebrow">Blog · <time datetime="2026-12-29">29 de diciembre de 2026</time> · 4 min de lectura</p>
+      <h1>Visión computacional en rutas: drones con IA que no multan solos</h1>
+      <p class="lead">Buenos Aires controla las rutas a la Costa con drones con IA, pero el acta la labra una persona. Un paper sobre visión computacional en obras viales explica por qué.</p>
+      <ul class="post__tags" role="list"><li>Visión computacional</li><li>Inteligencia artificial</li><li>Latinoamérica</li></ul>
+    </header>
+    <div class="post__body">
+      <p>Ayer, lunes 28 de diciembre, la provincia de Buenos Aires empezó a controlar las rutas a la Costa Atlántica con drones equipados con inteligencia artificial. Lo cuentan <a href="https://eldia.com/informacion-general/arrancan-los-controles-con-drones-en-las-rutas-a-la-costa-que-faltas-pueden-detectar-informacion-general_1798371995" target="_blank" rel="nofollow noopener">El Día</a> y <a href="https://baenegocios.com/sociedad/empiezan-los-controles-con-drones-en-las-rutas-a-la-costa-cuanto-cuestan-las-multas" target="_blank" rel="nofollow noopener">BAE Negocios</a>. Los equipos rotan sobre unos 880 kilómetros de corredores turísticos y trabajan con más de 100 agentes. Según El Día, esta semana es etapa de prueba y la implementación plena arranca el 4 de enero.</p>
+      <p>Los medios no coinciden en todo. El Día habla de cinco drones que monitorean tramos de hasta 50 kilómetros. BAE Negocios habla de seis, con unos 50 minutos de autonomía y un alcance de hasta 20 kilómetros desde la base. Ninguna de las dos notas dice qué modelo de IA usan ni con qué precisión detecta. Es el dato que más me hubiera gustado leer.</p>
+      <h2>Lo que me interesa: quién decide</h2>
+      <p>Según las dos notas, las cámaras buscan uso del celular al volante, falta de cinturón, circulación por la banquina, maniobras peligrosas y patentes irregulares. Pero el dron no multa.</p>
+      <p>BAE Negocios describe el circuito. Ante una infracción grave, el equipo registra una imagen y un video de 15 a 20 segundos. Ese material va a una base móvil, donde lo analizan agentes. Un puesto de control ubicado dos o tres kilómetros más adelante detiene al conductor, le muestra la evidencia y puede labrar el acta. No hay fotomulta por correo. El motivo que da el medio: los drones todavía no están homologados para ese tipo de fiscalización.</p>
+      <p>Más allá de la razón formal, el diseño me parece correcto. La máquina mira y propone. La persona confirma y firma.</p>
+      <h2>Un paper que le pone números a esa idea</h2>
+      <p>El 20 de diciembre se publicó en arXiv <a href="https://arxiv.org/abs/2612.32739" target="_blank" rel="nofollow noopener">un estudio de Linlin Zhang y otros cinco autores</a>, aceptado como póster en la reunión anual del Transportation Research Board. La pregunta es muy parecida a la de las rutas, pero en obra vial: ¿qué puede evaluar un modelo de visión y lenguaje a partir de un video tomado desde un vehículo que pasa por la zona de trabajo?</p>
+      <p>Usaron la lista de inspección de zonas de obra del Departamento de Transporte de Misuri, que tiene 65 ítems, y video de tres obras activas. Tres personas anotaron la respuesta correcta. Lo que sigue lo leí en el resumen del paper, no en el texto completo.</p>
+      <p>El sistema decidió por su cuenta el 76 % de los casos evaluados. El resto lo derivó a una persona, a propósito: los ítems que dependen de una medición van directo a revisión humana. En lo que sí decidió, coincidió con la mayoría de los anotadores el 75,5 % de las veces. En dos de las tres obras, su nivel de acuerdo quedó dentro del rango en que los humanos coinciden entre sí. En la tercera quedó por debajo. Y hubo un error grave: dio por cumplido un ítem crítico que no lo estaba.</p>
+      <p>La frase de los autores que me llevo es que la tasa de derivación, en sus palabras, &quot;should be managed as a safety parameter&quot;. Cuánto deriva el sistema a una persona es un parámetro de seguridad, no un defecto.</p>
+      <p>Es una muestra chica, tres obras y 138 casos. No la tomaría como un número de referencia. Sí como una forma de medir.</p>
+      <h2>Tres números para pedirle a cualquier sistema de visión</h2>
+      <p>El paper separa tres cosas que casi siempre se venden mezcladas en una sola cifra de &quot;precisión&quot;. Sirven para una ruta, una obra o una línea de producción:</p>
+      <ul><li><strong>Cobertura</strong>: de todo lo que hay que revisar, ¿qué porcentaje decide el sistema solo y cuánto deriva?</li><li><strong>Acierto</strong>: en lo que decide, ¿cuánto coincide con una persona que sabe? ¿Y cuánto coinciden dos personas entre sí?</li><li><strong>Falsos &quot;está bien&quot;</strong>: ¿cuántas veces dijo que algo cumplía y no cumplía? Es el error caro.</li></ul>
+      <p>Un sistema que decide todo y acierta el 90 % puede ser peor que uno que decide el 70 % y casi no se equivoca en lo crítico. Depende de qué pasa cuando falla.</p>
+      <h2>La persona en el medio es parte del producto</h2>
+      <p>Empecé en esto <a href="https://jairocwaik.com/#historia">en 2015, como piloto de dron</a>, así que esta noticia me toca de cerca. Desde arriba se ve mucho. Pero ver no es decidir.</p>
+      <p>En una obra pasa igual. Una cámara con visión computacional puede marcar que falta un casco o que una baranda no está. Eso ahorra horas de mirar fotos. Quién frena la tarea y con qué evidencia lo tiene que definir alguien antes de prender el sistema, no después del primer error. Hace unos días escribí sobre <a href="https://jairocwaik.com/blog/ia-industrial-solo-el-20-por-ciento-logra-escalarla.html">por qué solo el 20 % logra escalar la IA industrial</a>. Sospecho que parte de la respuesta está acá: muchos pilotos miden si el modelo detecta y pocos diseñan qué hace la persona con esa detección.</p>
+      <p>El operativo bonaerense recién empieza y las notas que leí no traen resultados. Cuando se publiquen, voy a buscar esos tres números.</p>
+    </div>
+    <section class="post__fuentes" aria-labelledby="fuentes">
+      <h2 id="fuentes">Fuentes</h2>
+      <ul>
+        <li><a href="https://eldia.com/informacion-general/arrancan-los-controles-con-drones-en-las-rutas-a-la-costa-que-faltas-pueden-detectar-informacion-general_1798371995" target="_blank" rel="nofollow noopener">El Día: Cuándo se activan los controles con drones en las rutas a la Costa</a></li>
+        <li><a href="https://baenegocios.com/sociedad/empiezan-los-controles-con-drones-en-las-rutas-a-la-costa-cuanto-cuestan-las-multas" target="_blank" rel="nofollow noopener">BAE Negocios: Empiezan los controles con drones en las rutas a la Costa</a></li>
+        <li><a href="https://arxiv.org/abs/2612.32739" target="_blank" rel="nofollow noopener">arXiv 2612.32739: What Can Vision-Language Models Assess from Work Zone Drive-By Video?</a></li>
+      </ul>
+    </section>
+    <aside class="post__autor">
+      <img src="../assets/avatar.jpg" alt="" width="72" height="72" loading="lazy">
+      <div>
+        <p><strong><a href="../index.html">Jairo Cwaik</a></strong> es arquitecto, fundador y CEO de <a href="https://lisual.com" target="_blank" rel="noopener">Lisual</a>, la empresa N.º 1 de seguimiento de obra de Latinoamérica.</p>
+        <p class="post__links"><a class="textlink" href="https://api.leadconnectorhq.com/widget/booking/6H1tVdES2EPynC5E2w3g" rel="noopener">Agendá una reunión</a> <a class="textlink" href="https://www.youtube.com/@lisualcam" target="_blank" rel="noopener">Mirá el canal de YouTube</a></p>
+      </div>
+    </aside>
+    <nav class="post__mas" aria-label="Más notas">
+      <h2>Más notas</h2>
+      <ul>
+        <li><a href="ia-en-fabricas-europa-apuesta-al-oficio-para-competir-en-robots.html">IA en fábricas: Europa apuesta al oficio para competir en robots</a></li>
+        <li><a href="robotica-en-construccion-un-humanoide-al-mando-de-la-excavadora.html">Robótica en construcción: un humanoide al mando de la excavadora</a></li>
+        <li><a href="ia-industrial-solo-el-20-por-ciento-logra-escalarla.html">La IA industrial ya se usa, pero solo el 20 % logra escalarla</a></li>
+      </ul>
+    </nav>
+    <p><a class="textlink" href="index.html">Ver todas las notas</a></p>
+  </article>
+</main>
+<footer class="footer">
+  <p>Jairo Cwaik · Buenos Aires, Argentina</p>
+  <p>© 2026</p>
+</footer>
+</body>
+</html>
