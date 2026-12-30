@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; form-action 'none'">
+<title>Visión computacional en un puente: sensores para volver a cargarlo · Jairo Cwaik</title>
+<meta name="description" content="El puente Severn, en el Reino Unido, vuelve a recibir camiones con sensores de pesaje y cámaras que leen patentes. Una lección de innovación en infraestructura.">
+<meta name="author" content="Jairo Cwaik">
+<link rel="canonical" href="https://jairocwaik.com/blog/vision-computacional-en-un-puente-sensores-para-volver-a-cargarlo.html">
+<link rel="alternate" type="application/rss+xml" title="Blog de Jairo Cwaik" href="https://jairocwaik.com/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Visión computacional en un puente: sensores para volver a cargarlo · Jairo Cwaik">
+<meta property="og:description" content="El puente Severn, en el Reino Unido, vuelve a recibir camiones con sensores de pesaje y cámaras que leen patentes. Una lección de innovación en infraestructura.">
+<meta property="og:url" content="https://jairocwaik.com/blog/vision-computacional-en-un-puente-sensores-para-volver-a-cargarlo.html">
+<meta property="og:image" content="https://jairocwaik.com/assets/fotos/jairo-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Visión computacional en un puente: sensores para volver a cargarlo","description":"El puente Severn, en el Reino Unido, vuelve a recibir camiones con sensores de pesaje y cámaras que leen patentes. Una lección de innovación en infraestructura.","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"es-AR","mainEntityOfPage":"https://jairocwaik.com/blog/vision-computacional-en-un-puente-sensores-para-volver-a-cargarlo.html","wordCount":726,"keywords":"Visión computacional, Construcción, Infraestructura","image":"https://jairocwaik.com/assets/fotos/jairo-og.jpg","author":{"@type":"Person","@id":"https://jairocwaik.com/#jairo","name":"Jairo Cwaik","url":"https://jairocwaik.com/"},"publisher":{"@type":"Person","@id":"https://jairocwaik.com/#jairo","name":"Jairo Cwaik"},"citation":["https://www.newcivilengineer.com/latest/weigh-in-motion-technology-enables-hgvs-to-return-to-severn-bridge-after-cable-deterioration-22-12-2026/","https://www.highwaysindustry.com/m48-severn-bridge-hgvs-return/"]}</script>
+</head>
+<body>
+<header class="nav">
+  <a class="nav__brand" href="../index.html" aria-label="Jairo Cwaik, inicio">
+    <img src="../assets/avatar.jpg" alt="" width="36" height="36">
+    <span>Jairo Cwaik</span>
+  </a>
+  <a class="btn btn--small" href="../blog/index.html">Blog</a>
+</header>
+<main>
+  <article class="post">
+    <header class="post__head">
+      <p class="eyebrow">Blog · <time datetime="2026-12-30">30 de diciembre de 2026</time> · 4 min de lectura</p>
+      <h1>Visión computacional en un puente: sensores para volver a cargarlo</h1>
+      <p class="lead">El puente Severn, en el Reino Unido, vuelve a recibir camiones con sensores de pesaje y cámaras que leen patentes. Una lección de innovación en infraestructura.</p>
+      <ul class="post__tags" role="list"><li>Visión computacional</li><li>Construcción</li><li>Infraestructura</li></ul>
+    </header>
+    <div class="post__body">
+      <p>El 21 de diciembre, National Highways, el organismo que opera las autopistas de Inglaterra, anunció que los camiones de más de 7,5 toneladas van a volver a cruzar el puente Severn de la M48. Lo cuentan <a href="https://www.newcivilengineer.com/latest/weigh-in-motion-technology-enables-hgvs-to-return-to-severn-bridge-after-cable-deterioration-22-12-2026/" target="_blank" rel="nofollow noopener">New Civil Engineer</a> y <a href="https://www.highwaysindustry.com/m48-severn-bridge-hgvs-return/" target="_blank" rel="nofollow noopener">Highways Industry</a>. Tenían prohibido el paso desde mayo de 2025, cuando las inspecciones encontraron deterioro en los cables principales de suspensión. El sistema nuevo se enciende en la noche del 29 al 30 de enero de 2027.</p>
+      <p>Lo interesante es cómo vuelven. No reforzaron el puente. Le pusieron un límite que se mide en tiempo real: como máximo 10 camiones pesados por sentido al mismo tiempo.</p>
+      <h2>Cómo funciona</h2>
+      <p>Según las dos notas, los vehículos de más de 7,5 toneladas salen de la autopista en un enlace antes del puente y vuelven a entrar por la rampa de acceso. En ese recorrido, sensores en el pavimento pesan cada vehículo en movimiento. Cámaras de lectura automática de patentes consultan el peso con el que está registrado. Si ya hay 10 camiones pesados sobre el cruce en ese sentido, un semáforo en la rampa se pone en rojo hasta que el número baja.</p>
+      <p>La lectura de patentes es visión computacional de la más vieja y probada. Acá no hace nada espectacular. Cuenta, identifica y le da el dato a un semáforo.</p>
+      <p>National Highways espera que la señal se active menos de cinco veces por día en condiciones normales, y dice que es el primer sistema de este tipo en el Reino Unido. Las dos cifras son del organismo, y todavía son una previsión: el sistema no arrancó.</p>
+      <h2>Por qué importa</h2>
+      <p>El puente se construyó en los años sesenta. Highways Industry cuenta que el ambiente marino contribuyó a la corrosión de los cables, que el tránsito creció 34 % desde que se quitaron los peajes en 2018 y que los camiones de hoy son más pesados que los de hace seis décadas. Mientras duró la prohibición, el desvío por el otro puente sumaba unos 22 kilómetros (14 millas).</p>
+      <p>Frente a una estructura así había dos caminos conocidos: prohibir o reparar. Prohibir es barato y lento de levantar. Reparar es caro y tarda años. El estudio de factibilidad sobre las opciones de largo plazo, que incluyen sumar cables nuevos, todavía no terminó, y según el mismo medio la obra depende de que haya fondos.</p>
+      <p>El sistema de enero es un tercer camino. No arregla el cable. Cambia la regla: en vez de &quot;ningún camión&quot;, pasa a &quot;no más de diez a la vez&quot;. Y esa regla solo se puede sostener si alguien cuenta los camiones las 24 horas. Eso lo hacen los sensores y las cámaras.</p>
+      <p>Alan Feist, responsable del programa en National Highways, lo resumió así en Highways Industry: &quot;The weight restriction has always been about keeping the bridge safe&quot;. La restricción siempre fue para cuidar el puente. Lo que cambió es la precisión con la que se puede aplicar.</p>
+      <h2>Qué me llevo para una obra o una planta</h2>
+      <p>Veo el mismo patrón en muchos lados. Cuando no podés medir, la única regla segura es la más conservadora: nadie entra, nada se carga, se para todo. Cuando medís en continuo, podés escribir una regla más fina y recuperar capacidad sin tocar el margen de seguridad.</p>
+      <p>Antes de adoptar algo parecido, haría estas preguntas:</p>
+      <ul><li><strong>¿Qué decide el sistema y qué queda para una persona?</strong> Acá el semáforo es automático, pero hacer cumplir la señal queda en manos de la policía y los cables se siguen inspeccionando: la próxima revisión interna es en la primavera boreal de 2027.</li><li><strong>¿Qué pasa si el sensor falla?</strong> Las notas que leí no lo detallan. En cualquier sistema que habilita una carga, el modo de falla tiene que ser el seguro.</li><li><strong>¿La medición reemplaza la reparación o la ordena?</strong> En el Severn no la reemplaza. Compra tiempo y datos para decidir mejor la obra grande.</li></ul>
+      <p>Es la misma idea que conté ayer en la nota sobre <a href="https://jairocwaik.com/blog/2026-12-29-vision-computacional-en-rutas-drones-con-ia-que-no-multan-solos.html">drones con IA en las rutas a la Costa</a>: la máquina mide, y la responsabilidad sigue teniendo nombre y apellido.</p>
+      <p>Mi conclusión es simple. La infraestructura de la región también envejece, y casi nunca hay plata para rehacerla toda. Medir bien no reemplaza al hormigón ni al acero. Pero una cámara y un sensor bien puestos pueden ser la diferencia entre cerrar una estructura y seguir usándola con criterio.</p>
+    </div>
+    <section class="post__fuentes" aria-labelledby="fuentes">
+      <h2 id="fuentes">Fuentes</h2>
+      <ul>
+        <li><a href="https://www.newcivilengineer.com/latest/weigh-in-motion-technology-enables-hgvs-to-return-to-severn-bridge-after-cable-deterioration-22-12-2026/" target="_blank" rel="nofollow noopener">New Civil Engineer: Weigh-in-motion technology enables HGVs to return to Severn Bridge after cable deterioration</a></li>
+        <li><a href="https://www.highwaysindustry.com/m48-severn-bridge-hgvs-return/" target="_blank" rel="nofollow noopener">Highways Industry: M48 Severn Bridge HGV ban to end with 10-vehicle cap in January</a></li>
+      </ul>
+    </section>
+    <aside class="post__autor">
+      <img src="../assets/avatar.jpg" alt="" width="72" height="72" loading="lazy">
+      <div>
+        <p><strong><a href="../index.html">Jairo Cwaik</a></strong> es arquitecto, fundador y CEO de <a href="https://lisual.com" target="_blank" rel="noopener">Lisual</a>, la empresa N.º 1 de seguimiento de obra de Latinoamérica.</p>
+        <p class="post__links"><a class="textlink" href="https://api.leadconnectorhq.com/widget/booking/6H1tVdES2EPynC5E2w3g" rel="noopener">Agendá una reunión</a> <a class="textlink" href="https://www.youtube.com/@lisualcam" target="_blank" rel="noopener">Mirá el canal de YouTube</a></p>
+      </div>
+    </aside>
+    <nav class="post__mas" aria-label="Más notas">
+      <h2>Más notas</h2>
+      <ul>
+        <li><a href="vision-computacional-en-rutas-drones-con-ia-que-no-multan-solos.html">Visión computacional en rutas: drones con IA que no multan solos</a></li>
+        <li><a href="ia-en-fabricas-europa-apuesta-al-oficio-para-competir-en-robots.html">IA en fábricas: Europa apuesta al oficio para competir en robots</a></li>
+        <li><a href="robotica-en-construccion-un-humanoide-al-mando-de-la-excavadora.html">Robótica en construcción: un humanoide al mando de la excavadora</a></li>
+      </ul>
+    </nav>
+    <p><a class="textlink" href="index.html">Ver todas las notas</a></p>
+  </article>
+</main>
+<footer class="footer">
+  <p>Jairo Cwaik · Buenos Aires, Argentina</p>
+  <p>© 2026</p>
+</footer>
+</body>
+</html>
