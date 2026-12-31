@@ -2,11 +2,18 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <atom:link href="https://jairocwaik.com/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Wed, 30 Dec 2026 03:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 31 Dec 2026 03:00:00 GMT</lastBuildDate>
   <title>Blog de Jairo Cwaik</title>
   <link>https://jairocwaik.com/blog/</link>
   <description>Visión computacional, inteligencia artificial e innovación en obras y fábricas.</description>
   <language>es-AR</language>
+  <item>
+    <title>Innovación industrial: Europa regula la máquina que aprende sola</title>
+    <link>https://jairocwaik.com/blog/innovacion-industrial-europa-regula-la-maquina-que-aprende-sola.html</link>
+    <guid isPermaLink="true">https://jairocwaik.com/blog/innovacion-industrial-europa-regula-la-maquina-que-aprende-sola.html</guid>
+    <pubDate>Thu, 31 Dec 2026 03:00:00 GMT</pubDate>
+    <description>Desde el 20 de enero de 2027 rige el Reglamento de Máquinas de la UE, con reglas para funciones de seguridad con IA. Qué preguntar antes de comprar un equipo.</description>
+  </item>
   <item>
     <title>Visión computacional en un puente: sensores para volver a cargarlo</title>
     <link>https://jairocwaik.com/blog/vision-computacional-en-un-puente-sensores-para-volver-a-cargarlo.html</link>
