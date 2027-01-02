@@ -2,11 +2,18 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
   <atom:link href="https://jairocwaik.com/feed.xml" rel="self" type="application/rss+xml"/>
-  <lastBuildDate>Fri, 01 Jan 2027 03:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Sat, 02 Jan 2027 03:00:00 GMT</lastBuildDate>
   <title>Blog de Jairo Cwaik</title>
   <link>https://jairocwaik.com/blog/</link>
   <description>Visión computacional, inteligencia artificial e innovación en obras y fábricas.</description>
   <language>es-AR</language>
+  <item>
+    <title>IA en construcción: cuando el que mira la obra es el Estado</title>
+    <link>https://jairocwaik.com/blog/ia-en-construccion-cuando-el-que-mira-la-obra-es-el-estado.html</link>
+    <guid isPermaLink="true">https://jairocwaik.com/blog/ia-en-construccion-cuando-el-que-mira-la-obra-es-el-estado.html</guid>
+    <pubDate>Sat, 02 Jan 2027 03:00:00 GMT</pubDate>
+    <description>Kirguistán y Abu Dabi anunciaron que en 2027 van a controlar obras con inteligencia artificial. Qué puede ver hoy la visión computacional y qué conviene preguntar.</description>
+  </item>
   <item>
     <title>Visión computacional en un astillero: el robot que no pide el plano</title>
     <link>https://jairocwaik.com/blog/vision-computacional-en-un-astillero-el-robot-que-no-pide-el-plano.html</link>
